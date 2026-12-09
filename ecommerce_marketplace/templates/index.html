@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Explore Marketplace Products</h2>
+<div class="row">
+    {% for p in products %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ url_for('static', filename='uploads/' + p.image_filename) }}" 
+                 class="card-img-top" alt="{{ p.name }}" style="height: 220px; object-fit: cover;">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ p.name }}</h5>
+                <h6 class="text-muted">Sold by: {{ p.vendor_name }}</h6>
+                <p class="card-text mt-2">{{ p.description }}</p>
+                <div class="mt-auto">
+                    <p class="fw-bold text-success">${{ p.price }} <small class="text-muted">({{ p.stock }} left)</small></p>
+                    <form action="/buy/{{ p.id }}" method="POST">
+                        <button type="submit" class="btn btn-primary w-100">Buy Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No products available yet. Register as a Vendor to list items!</p>
+    {% endfor %}
+</div>
+{% endblock %}

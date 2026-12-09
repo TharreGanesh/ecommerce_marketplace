@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+            <h4>Login</h4>
+            <form method="POST">
+                <input type="hidden" name="action" value="login">
+                <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+                <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
+                <button class="btn btn-primary w-100">Login</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm">
+            <h4>Register</h4>
+            <form method="POST">
+                <input type="hidden" name="action" value="register">
+                <input type="text" name="name" class="form-control mb-2" placeholder="Full Name" required>
+                <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+                <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+                <select name="role" class="form-select mb-3">
+                    <option value="customer">Customer (Buy Items)</option>
+                    <option value="vendor">Vendor (Sell Items)</option>
+                </select>
+                <button class="btn btn-success w-100">Create Account</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
